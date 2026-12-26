@@ -95,6 +95,8 @@ python scripts/inspect_data.py data/raw/your_dataset.csv
 
 ## ログ運用（軽量）
 
+[馬場特徴量の比較と欠損点検](logs/experiments/2026-12-26_going_ablation.md) は `python -X utf8 scripts/ablate_going.py` で再現できます。
+
 [馬場状態・ペースと逃げ馬の成績](logs/experiments/2026-12-18_going_v1.md) は `python -X utf8 scripts/eda_going.py` で再現できます。
 
 [開催週・馬場状態と3角位置別の成績](logs/experiments/2026-12-17_meeting_v1.md) は `python -X utf8 scripts/eda_meeting.py` で再現できます。
