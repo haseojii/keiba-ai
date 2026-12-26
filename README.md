@@ -54,6 +54,8 @@ test size: 2
 
 ## ロードマップ（短期）
 
+学習の目標と、予測・予算配分を分けて比較する手順は [2027年のモデル比較計画](docs/model_comparison_2027.md) にまとめています。
+
 1. 表データベースラインの安定化（現状）
 2. 特徴量エンジニアリングの追加
 3. 回収率（ROI）評価の導入
@@ -92,6 +94,20 @@ python scripts/inspect_data.py data/raw/your_dataset.csv
 - `tests/`: テスト
 
 ## ログ運用（軽量）
+
+[馬場状態・ペースと逃げ馬の成績](logs/experiments/2026-12-18_going_v1.md) は `python -X utf8 scripts/eda_going.py` で再現できます。
+
+[開催週・馬場状態と3角位置別の成績](logs/experiments/2026-12-17_meeting_v1.md) は `python -X utf8 scripts/eda_meeting.py` で再現できます。
+
+[4角併走馬の比較と直線進路の研究計画](logs/experiments/2026-12-17_track_bias_v1.md) は `python -X utf8 scripts/eda_track_bias.py` で集計できます。
+
+展開別の勝率・3着以内率と仮想配分は [展開シナリオ実験](logs/experiments/2026-12-17_scenarios_v1.md) を参照してください。
+
+ペースと位置取りの分析は `python -X utf8 scripts/eda_pace.py` で再現できます。[判定基準と結果](logs/experiments/2026-12-17_pace_v1.md) も参照してください。
+
+最初の探索的データ分析は `python -X utf8 scripts/eda_previous_finish.py` で再現できます。
+[前走の上がり順位と次走の3着以内率](logs/experiments/2026-12-17_previous_finish_v1.md) に集計条件・結果・考察を記録しました。
+テストは `python -m unittest discover -s tests -v` で実行します。
 
 - `logs/experiments/`: 実験実行の記録（条件・結果・メモ）
 - `logs/prs/`: PRの要約記録（変更内容・設計判断・学び・次ステップ）
