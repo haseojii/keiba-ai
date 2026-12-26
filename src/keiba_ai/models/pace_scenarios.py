@@ -53,19 +53,19 @@ def classifier():
     return make_pipeline(StandardScaler(), LogisticRegression(max_iter=500))
 
 
-def predict(train, entries):
+def predict(train, entries, *, race_columns=RACE, horse_columns=HORSE):
     """学習用の実測ペースは教師データにだけ使い、予測時には全展開を計算する。"""
     races = train.drop_duplicates("レースID")
-    model = classifier().fit(races[RACE], races["ペース"])
-    weights = pd.DataFrame(model.predict_proba(entries[RACE]), index=entries.index,
+    model = classifier().fit(races[race_columns], races["ペース"])
+    weights = pd.DataFrame(model.predict_proba(entries[race_columns]), index=entries.index,
                            columns=model.classes_)[PACES]
     result = entries[["レースID", "馬番", "馬名"]].copy()
     for pace in PACES + ["共通"]:
         sample = train if pace == "共通" else train.loc[train["ペース"].eq(pace)]
         win = pd.to_numeric(sample["着順"], errors="coerce").eq(1) & sample["3着以内"]
         target = np.select([win, sample["3着以内"]], [0, 1], default=2)
-        model = classifier().fit(sample[HORSE], target)
-        raw = model.predict_proba(entries[HORSE])
+        model = classifier().fit(sample[horse_columns], target)
+        raw = model.predict_proba(entries[horse_columns])
         probs = balance(raw, entries["レースID"])
         result[pace + "勝率"] = probs[:, 0]
         result[pace + "3着以内"] = probs[:, :2].sum(axis=1)
